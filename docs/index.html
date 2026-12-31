@@ -3,434 +3,436 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Before the collapse · Early warning of corporate collapse in India</title>
+<title>Early warning of corporate collapse in India | Working paper</title>
 <meta name="description" content="A point-in-time study of which public signals come before Indian listed companies collapse: share prices, filings, financial figures and auditor's-report red flags read by an open-weight LLM.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Share prices carry most of the warning before Indian corporate collapses">
-<meta property="og:description" content="52–61% of insolvencies ranked in the riskiest 5% a year before (random: 14%). An open LLM reads auditor's reports at 94.1% on held-out labels. Research by Rehan Chouhan, IIT Roorkee.">
+<meta property="og:description" content="52–61% of insolvencies ranked in the riskiest 5% a year before (random: 14%). An open LLM reads auditor's reports at 94.1% on held-out labels. Working paper by Rehan Chouhan, IIT Roorkee.">
 <meta property="og:url" content="https://rehan2424.github.io/early-warning-india/">
 <meta property="og:image" content="https://rehan2424.github.io/early-warning-india/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23111418'/%3E%3Crect x='3' y='9' width='2' height='4' fill='%235B9BE6'/%3E%3Crect x='7' y='6' width='2' height='7' fill='%235B9BE6'/%3E%3Crect x='11' y='3' width='2' height='10' fill='%23F2704F'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230C2340'/%3E%3Crect x='3' y='9' width='2' height='4' fill='%23fff'/%3E%3Crect x='7' y='6' width='2' height='7' fill='%23fff'/%3E%3Crect x='11' y='3' width='2' height='10' fill='%23C08A1E'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
 <style>
-:root{color-scheme:light dark;
-  --paper:light-dark(#F8F6F1,#0F141A);--panel:light-dark(#FFFFFF,#151B23);
-  --ink:light-dark(#16191D,#E7EBF0);--soft:light-dark(#545C69,#A3ADBA);--faint:light-dark(#7D8591,#76808D);
-  --rule:light-dark(#DDD8CE,#26303B);--grid:light-dark(#E6E1D6,#1F2832);
-  --data:light-dark(#2563A8,#5B9BE6);--tint:light-dark(#B9CCE4,#2B4466);--accent:light-dark(#D14B2C,#F2704F);
-  --muted:light-dark(#A3ABB5,#5F6B79);--hover:light-dark(rgba(37,99,168,.07),rgba(91,155,230,.10));
-  --term:#111418;--termline:#2A313B;--termink:#E9EDF2;--termsoft:#98A2AF;
-  --serif:Newsreader,Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;
+  --navy:#0C2340;--ink:#1B1F24;--soft:#4A5361;--faint:#6A7380;--rule:#D6DCE4;--grid:#E6EAF0;--panel:#F2F5F9;
+  --link:#1F5A96;--data:#1F5A96;--tint:#B9CCE3;--gold:#C08A1E;--muted:#A4ACB7;--hover:rgba(31,90,150,.07);
+  --sans:"Source Sans 3","Segoe UI",Arial,sans-serif;--serif:"Source Serif 4",Georgia,serif}
 *{box-sizing:border-box}
-html{scroll-padding-top:64px}
-body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
-a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
-a:hover{color:var(--accent)}
-.wrap{max-width:1200px;margin:0 auto;padding-inline:max(4vw,18px)}
-.num,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums slashed-zero}
+html{scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,20px)}
+.tab{font-variant-numeric:tabular-nums lining-nums}
 
-/* masthead and data strip */
-.mast{position:sticky;top:0;z-index:20;background:var(--term);color:var(--termink);border-bottom:2px solid #000}
-.mast .wrap{display:flex;align-items:center;gap:22px;height:52px}
-.brand{font:600 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
-.brand i{font-style:normal;color:var(--termsoft)}
-.mast nav{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
-.mast nav a{font:500 13px/1 var(--sans);color:var(--termsoft);text-decoration:none;white-space:nowrap;padding:6px 0}
-.mast nav a:hover{color:#fff}
-.act{display:flex;gap:8px;align-items:center}
-.btn{font:500 13px/1 var(--sans);text-decoration:none;padding:9px 12px;border:1px solid var(--termline);color:var(--termink);white-space:nowrap;background:none;cursor:pointer}
-.btn:hover{border-color:var(--termink);color:#fff}
-.btn.solid{background:var(--termink);color:var(--term);border-color:var(--termink)}
-.btn.solid:hover{background:#fff;color:#000}
-.strip{background:var(--term);color:var(--termink);border-bottom:1px solid var(--termline)}
-.strip .wrap{display:flex;flex-wrap:wrap;gap:4px 26px;padding-block:9px;font:400 12.5px/1.4 var(--mono);white-space:nowrap}
-.strip span b{font-weight:500}.strip span i{font-style:normal;color:var(--termsoft);letter-spacing:.06em;margin-right:8px;font-size:11px}
+/* header */
+.site{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--rule)}
+.site .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.mark{display:flex;align-items:center;gap:12px;color:var(--navy);white-space:nowrap}
+.mark:hover{text-decoration:none}
+.mark b{font:600 19px/1 var(--serif)}
+.mark span{font-size:15px;color:var(--faint);border-left:1px solid var(--rule);padding-left:12px}
+.site nav{display:flex;gap:22px;flex:1;min-width:0;justify-content:flex-end}
+.site nav a{color:var(--ink);font-size:15px;white-space:nowrap}
+.site nav a:hover{color:var(--link)}
+.btn{display:inline-block;font:600 15px/1 var(--sans);padding:12px 18px;background:var(--navy);color:#fff;border:1px solid var(--navy);border-radius:2px;white-space:nowrap;text-align:center}
+.btn:hover{background:#163a66;text-decoration:none}
+.btn.ghost{background:#fff;color:var(--navy)}
+.btn.ghost:hover{background:var(--panel)}
 
-/* hero */
-.hero{padding-block:clamp(36px,6vw,76px) clamp(30px,5vw,60px);border-bottom:1px solid var(--rule)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
-.kick,.label{font:600 12px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
-h1,h2{font-family:var(--serif);font-weight:500;margin:0;letter-spacing:-.012em}
-h1{font-size:clamp(36px,4.7vw,58px);line-height:1.04;max-width:16ch}
-.deck{font:400 clamp(19px,1.9vw,22px)/1.45 var(--serif);color:var(--soft);margin:22px 0 26px;max-width:42ch}
-.by{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:14px;color:var(--soft);border-top:1px solid var(--rule);padding-top:16px}
-.by b{color:var(--ink);font-weight:600}
-.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.cta a{font:500 14px/1 var(--sans);text-decoration:none;padding:12px 16px;border:1px solid var(--ink)}
-.cta a.solid{background:var(--ink);color:var(--paper)}
-.cta a:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+/* page layout: article on the left, a rail on the right */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;grid-template-areas:"intro rail" "body rail";grid-template-rows:auto 1fr;column-gap:64px;padding-top:44px}
+.intro{grid-area:intro}.rail{grid-area:rail}.body{grid-area:body}
 
-.term{background:light-dark(var(--term),#171E27);color:var(--termink);border:1px solid light-dark(var(--term),#2A3441);border-top:3px solid var(--accent)}
-.term header{display:flex;justify-content:space-between;gap:10px;padding:12px 18px;border-bottom:1px solid var(--termline);font:500 11px/1.3 var(--mono);letter-spacing:.08em;color:var(--termsoft);text-transform:uppercase}
-.term dl{margin:0}
-.term div.k{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:4px 16px;padding:14px 18px;border-bottom:1px solid var(--termline)}
-.term div.k:last-child{border-bottom:0}
-.term dt{font:500 clamp(24px,2.6vw,30px)/1.05 var(--mono);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.term dt.hi{color:#F2704F}
-.term dd{margin:0;font-size:13.5px;line-height:1.45;color:var(--termsoft);align-self:center}
-.term dd b{color:var(--termink);font-weight:500}
+.cat{font-size:15px;font-weight:600;color:var(--navy);margin:0 0 14px}
+.cat span{color:var(--rule);margin:0 8px;font-weight:400}
+h1,h2{font-family:var(--serif);font-weight:600;color:var(--navy);margin:0}
+h1{font-size:clamp(34px,4.1vw,48px);line-height:1.13;letter-spacing:-.01em;max-width:21ch}
+.standfirst{font-size:20px;line-height:1.5;color:var(--soft);margin:18px 0 20px;max-width:44em}
+.byline{font-size:15px;color:var(--soft);padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:0}
+.byline b{color:var(--ink);font-weight:600}
+
+.findings{background:var(--panel);border-top:3px solid var(--navy);padding:22px 28px 10px;margin:30px 0 8px}
+.findings h2{font:700 18px/1.3 var(--sans);margin-bottom:10px}
+.findings ul{margin:0;padding:0;list-style:none}
+.findings li{padding:12px 0;border-top:1px solid var(--rule);font-size:16.5px;line-height:1.55}
+.findings li:first-child{border-top:0}
+.findings li b{color:var(--navy)}
+
+/* rail */
+.glance{border-top:3px solid var(--navy);padding-top:12px;margin-bottom:22px}
+.rail h2{font:700 15px/1.3 var(--sans);color:var(--navy);margin:0 0 8px}
+.glance table td{padding:7px 0;font-size:14.5px;line-height:1.35}
+.glance table td:last-child{text-align:right;font-weight:600;color:var(--navy);padding-left:12px;white-space:nowrap}
+.glance .who{font-size:14px;color:var(--soft);margin:12px 0 0;line-height:1.5}
+.docs{display:grid;gap:10px;margin-bottom:30px}
+.toc{position:sticky;top:96px;border-top:1px solid var(--rule);padding-top:14px}
+.toc ol{list-style:none;margin:0;padding:0;font-size:15px}
+.toc a{display:block;padding:6px 0 6px 12px;color:var(--soft);border-left:2px solid var(--rule)}
+.toc a:hover{color:var(--link);text-decoration:none}
+.toc a.on{color:var(--navy);font-weight:600;border-left-color:var(--navy)}
 
 /* sections */
-section.s{padding-block:clamp(40px,6vw,72px) 8px}
-.shead{border-top:1px solid var(--ink);padding-top:14px;margin-bottom:26px;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
-.shead .label{display:flex;gap:10px;align-items:baseline}
-.shead .label span{color:var(--soft);font-family:var(--mono);letter-spacing:.04em}
-h2{font-size:clamp(28px,3.5vw,42px);line-height:1.1;max-width:24ch}
-.grid2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.grid2.even{grid-template-columns:repeat(2,minmax(0,1fr))}
-.prose p{margin:0 0 14px;max-width:62ch}
-.prose p.lead{font:400 19px/1.55 var(--serif);color:var(--ink)}
-h3.sub{font:600 18px/1.3 var(--sans);margin:34px 0 6px}
-.note{border-left:3px solid var(--accent);padding:4px 0 4px 14px;margin:18px 0;font-size:15px;color:var(--soft);max-width:62ch}
-.note b{color:var(--ink)}
+.body section{border-top:1px solid var(--rule);margin-top:52px;padding-top:34px}
+.body section.first{border-top:0;margin-top:22px;padding-top:0}
+h2.sh{font-size:clamp(26px,2.8vw,32px);line-height:1.2;margin-bottom:16px;max-width:38ch}
+h3{font:700 19px/1.35 var(--sans);color:var(--navy);margin:30px 0 8px}
+.body p{margin:0 0 14px;max-width:44em}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+ul.list{margin:0 0 14px;padding-left:20px;max-width:44em}
+ul.list li{margin-bottom:6px}
 
-/* chart anatomy: rule across the top, a short tag on it, number, title, subtitle, plot, source */
-figure.chart{margin:0 0 30px;border-top:1px solid var(--ink);padding-top:14px;position:relative}
-figure.chart::before{content:"";position:absolute;left:0;top:-1px;width:30px;height:6px;background:var(--accent)}
-.cnum{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:6px 0 8px}
-figure.chart h4{font:600 17px/1.3 var(--sans);margin:0 0 3px}
-figure.chart .csub{font-size:14px;line-height:1.45;color:var(--soft);margin:0 0 12px}
-.plot{width:100%;min-height:40px}
+/* exhibits, in the manner of a research report */
+.ex{margin:26px 0 30px;border-top:2px solid var(--navy);padding-top:10px}
+.body .ex-t{font-weight:700;font-size:16px;line-height:1.35;color:var(--ink);margin:0}
+.ex-t span{color:var(--navy)}
+.ex-s{font-size:14.5px;color:var(--soft);margin:2px 0 14px !important}
+.plot{width:100%}
 .plot svg{display:block;overflow:visible}
-figcaption{font-size:12.5px;line-height:1.5;color:var(--faint);margin-top:10px}
-figcaption b{font-weight:600;color:var(--soft)}
-details.data{margin-top:8px;font-size:13px}
-details.data summary{cursor:pointer;color:var(--soft);font-weight:500;list-style:none;display:inline-flex;gap:6px;align-items:center}
-details.data summary::before{content:"+";font-family:var(--mono);width:14px;height:14px;border:1px solid var(--rule);display:inline-grid;place-items:center;font-size:11px;line-height:1}
-details.data[open] summary::before{content:"−"}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--soft);margin:0 0 10px}
-.legend span{display:inline-flex;align-items:center;gap:7px}
-.legend i{width:12px;height:12px;display:inline-block}
+.src{font-size:13px;line-height:1.5;color:var(--faint);border-top:1px solid var(--rule);padding-top:8px;margin:12px 0 0 !important;max-width:none !important}
+details.data{font-size:14px;margin-top:6px}
+details.data summary{cursor:pointer;color:var(--link);display:inline-block}
+details.data summary::marker{color:var(--faint)}
+.ex table{margin-top:10px}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:var(--soft);margin:-6px 0 12px}
+.key span{display:inline-flex;align-items:center;gap:7px}
+.key i{width:12px;height:12px;display:inline-block}
 
 /* svg marks */
-.grid line,line.grid{stroke:var(--grid);stroke-width:1}
-text{fill:var(--soft);font-family:var(--sans);font-size:12.5px}
-text.lab{fill:var(--ink);font-size:13.5px;paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
-text.val{fill:var(--ink);font-family:var(--mono);font-size:12.5px;font-weight:500}
-text.tick{fill:var(--faint);font-family:var(--mono);font-size:11px}
-text.reflab{fill:var(--soft);font-size:11.5px;paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
-line.ref{stroke:var(--soft);stroke-width:1;stroke-dasharray:3 3}
+line.grid{stroke:var(--grid);stroke-width:1}
+line.base{stroke:#9AA3AE;stroke-width:1}
+text{fill:var(--soft);font-family:var(--sans);font-size:13px}
+text.lab{fill:var(--ink);font-size:14px;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+text.val{fill:var(--ink);font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums}
+text.tick{fill:var(--faint);font-size:12px;font-variant-numeric:tabular-nums}
+text.reflab{fill:var(--soft);font-size:12px;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+line.ref{stroke:#7C8592;stroke-width:1;stroke-dasharray:4 3}
 line.ci{stroke:var(--data);stroke-width:2;stroke-linecap:round}
-line.ci.hi{stroke:var(--accent)}line.ci.lo{stroke:var(--muted)}
-circle.dot{fill:var(--data);stroke:var(--paper);stroke-width:2}
-circle.dot.hi{fill:var(--accent)}circle.dot.lo{fill:var(--muted)}
-path.bar{fill:var(--data)}path.bar.hi{fill:var(--accent)}path.bar.lo{fill:var(--muted)}path.bar.tint{fill:var(--tint)}
-rect.hit{fill:transparent;cursor:default;outline:none}
+line.ci.hi{stroke:var(--gold)}line.ci.lo{stroke:var(--muted)}
+circle.dot{fill:var(--data);stroke:#fff;stroke-width:2}
+circle.dot.hi{fill:var(--gold)}circle.dot.lo{fill:var(--muted)}
+path.bar{fill:var(--data)}path.bar.hi{fill:var(--gold)}path.bar.lo{fill:var(--muted)}path.bar.tint{fill:var(--tint)}
+rect.hit{fill:transparent;outline:none}
 rect.hit:hover,rect.hit:focus-visible{fill:var(--hover)}
 .marks{pointer-events:none}
 
-/* icon array */
-.arr{display:grid;gap:18px}
-.arow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:baseline;padding:8px 6px;margin:0 -6px}
-.arow .cells{grid-column:1 / -1}
-.arow:hover,.arow:focus-visible{background:var(--hover);outline:none}
-.alab{font-size:13.5px}
-.cells{display:flex;flex-wrap:wrap;gap:3px}
-.cells i{width:10px;height:10px;background:var(--muted);opacity:.6}
-.cells i.on{background:var(--accent);opacity:1}
-.aval{font:500 13px/1.2 var(--mono);text-align:right;white-space:nowrap}
-
 /* tables */
-table{border-collapse:collapse;width:100%;font-size:14.5px}
-th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
-thead th{font:600 11.5px/1.3 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--soft);border-bottom:1px solid var(--ink)}
-tbody tr:nth-child(even){background:light-dark(rgba(0,0,0,.022),rgba(255,255,255,.025))}
-td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font-weight:700;font-size:14px;color:var(--navy);border-bottom:1px solid var(--navy);padding-top:4px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:0}
+.glance table td{border-bottom:1px solid var(--rule)}
+tr.sub td{font-weight:700;color:var(--navy);padding-top:18px}
 td.co{font-weight:600}
-.sig{display:inline-flex;gap:7px;align-items:baseline}
-.sig i{width:9px;height:9px;border-radius:50%;display:inline-block;border:1.5px solid var(--soft);transform:translateY(-1px)}
-.sig.yes i{background:var(--accent);border-color:var(--accent)}
-.costs td:first-child{color:var(--soft)}
-.costs tr.sep td{font-weight:600;color:var(--ink);background:none;padding-top:16px}
+.yes{font-weight:700;color:var(--navy)}
 
-/* method */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:8px 0 34px}
-.steps div{border-top:1px solid var(--ink);padding-top:12px}
-.steps b{display:block;font:500 12px/1 var(--mono);color:var(--accent);margin-bottom:10px;letter-spacing:.06em}
-.steps h4{font:600 16.5px/1.3 var(--sans);margin:0 0 6px}
-.steps p{margin:0;font-size:14.5px;color:var(--soft)}
-ul.plain{margin:0;padding:0;list-style:none}
-ul.plain li{padding:9px 0;border-bottom:1px solid var(--rule);font-size:15px}
-ul.plain li:first-child{border-top:1px solid var(--rule)}
+footer{margin-top:72px;background:var(--navy);color:#C9D3E0;font-size:14.5px;line-height:1.6}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;padding-block:44px}
+footer h2{font:700 15px/1.3 var(--sans);color:#fff;margin:0 0 10px}
+footer p{margin:0 0 12px}
+footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+footer .fine{grid-column:1 / -1;border-top:1px solid #2A4366;padding-top:18px;font-size:13.5px;color:#9FB0C6}
 
-footer{margin-top:56px;background:var(--term);color:var(--termsoft);font-size:14px}
-footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;padding-block:40px}
-footer b{color:var(--termink);font-weight:600}
-footer p{margin:0 0 12px;max-width:70ch}
-footer a{color:var(--termink)}
-footer .links{display:flex;flex-direction:column;gap:8px;font-family:var(--mono);font-size:13px}
-
-#tip{position:fixed;z-index:50;pointer-events:none;background:var(--term);color:var(--termink);font:13px/1.45 var(--sans);padding:9px 12px;max-width:280px;white-space:pre-line;border-top:2px solid var(--accent);opacity:0;transition:opacity .08s}
+#tip{position:fixed;z-index:50;pointer-events:none;background:#fff;color:var(--ink);font:14px/1.45 var(--sans);padding:9px 12px;max-width:290px;white-space:pre-line;border:1px solid #C5CDD8;box-shadow:0 2px 8px rgba(12,35,64,.12);opacity:0}
 #tip.on{opacity:1}
-#tip::first-line{font-weight:600}
+#tip::first-line{font-weight:700;color:var(--navy)}
 
-@media (max-width:900px){
-  .hero .wrap,.grid2,.grid2.even,footer .wrap{grid-template-columns:minmax(0,1fr)}
-  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .mast nav{display:none}
+@media (max-width:1060px){.site nav{display:none}.mark{flex:1}}
+@media (max-width:960px){
+  .layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "rail" "body";grid-template-rows:auto}
+  .rail{margin-top:30px}.toc{display:none}
+  .docs{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+  footer .wrap{grid-template-columns:minmax(0,1fr);gap:24px}
 }
+@media (max-width:700px){.two{grid-template-columns:minmax(0,1fr);gap:0}.findings{padding-inline:20px}}
 @media (max-width:600px){
-  .strip .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-  .steps{grid-template-columns:minmax(0,1fr)}
+  .mark span{display:none}
+  .site .wrap{gap:14px}.mark b{font-size:17px}.site .btn{padding:10px 12px}
   .stack thead{display:none}
   .stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}
-  .stack td{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:10px;border:0;padding:3px 0}
-  .stack td::before{content:attr(data-l);color:var(--soft);font-size:12.5px}
-  .brand i{display:none}
-  .btn.hide-s{display:none}
+  .stack td{display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:10px;border:0;padding:3px 0}
+  .stack td::before{content:attr(data-l);color:var(--faint);font-size:13.5px}
 }
-@media (prefers-reduced-motion:reduce){#tip{transition:none}}
 </style>
 </head>
 <body>
 
-<header class="mast">
+<header class="site">
   <div class="wrap">
-    <a class="brand" href="#top">Early warning <i>/ India</i></a>
-    <nav aria-label="Sections"><a href="#benchmark">Benchmark</a><a href="#reader">Auditor's report</a><a href="#matched">Matched test</a><a href="#cases">Six collapses</a><a href="#method">Method</a></nav>
-    <div class="act">
-      <button class="btn hide-s" id="theme" type="button" aria-label="Switch between light and dark">Dark</button>
-      <a class="btn" href="https://github.com/Rehan2424/early-warning-india">Code</a>
-      <a class="btn solid" href="paper.pdf">Paper</a>
-    </div>
+    <a class="mark" href="#top"><b>Corporate Early Warning</b><span>India</span></a>
+    <nav aria-label="Sections"><a href="#summary">Summary</a><a href="#benchmark">Benchmark</a><a href="#reader">Auditor's report</a><a href="#matched">Matched test</a><a href="#cases">Case studies</a><a href="#method">Data and method</a></nav>
+    <a class="btn" href="paper.pdf">Download PDF</a>
   </div>
 </header>
-<div class="strip" aria-label="The data behind the study">
-  <div class="wrap">
-    <span><i>COMPANIES</i><b>6,490</b></span><span><i>PRICE-DAYS</i><b>9.38M</b></span><span><i>EXCHANGE FILINGS</i><b>1.62M</b></span>
-    <span><i>INSOLVENCY NOTICES</i><b>2,473</b></span><span><i>SEBI ORDERS</i><b>631</b></span><span><i>AUDITOR'S REPORTS</i><b>559</b></span>
-    <span><i>INSOLVENCIES TESTED</i><b>151</b></span><span><i>TEST YEARS</i><b>2019–2025</b></span>
-  </div>
-</div>
 
-<main id="top">
-<section class="hero">
-  <div class="wrap">
-    <div>
-      <p class="kick">Working paper · December 2026</p>
-      <h1>Share prices carry most of the warning before Indian corporate collapses</h1>
-      <p class="deck">A point-in-time study of collapses at Indian listed companies, 2017–2026. Every input is dated by when it
-      became public, so each test uses only what an investor or lender could have known at the time.</p>
-      <div class="by"><span><b>Rehan Chouhan</b> · IIT Roorkee</span><span>7-page paper</span><span>Code and tests on GitHub</span></div>
-      <div class="cta"><a class="solid" href="paper.pdf">Read the paper (PDF)</a><a href="https://github.com/Rehan2424/early-warning-india">View the code</a></div>
+<main class="wrap layout" id="top">
+  <div class="intro">
+    <p class="cat">Working paper<span>|</span>Credit risk<span>|</span>December 2026</p>
+    <h1>Share prices carry most of the warning before Indian corporate collapses</h1>
+    <p class="standfirst">A point-in-time study of collapses at Indian listed companies, 2017–2026. Every input is dated by when it
+    became public, so each test uses only what an investor or lender could have known at the time.</p>
+    <p class="byline">By <b>Rehan Chouhan</b>, Economics, IIT Roorkee</p>
+  </div>
+
+  <aside class="rail" aria-label="About this paper">
+    <div class="glance">
+      <h2>At a glance</h2>
+      <table class="tab">
+        <tr><td>Insolvencies tested</td><td>151</td></tr>
+        <tr><td>Test years</td><td>2019–2025</td></tr>
+        <tr><td>Live company-quarters</td><td>88,031</td></tr>
+        <tr><td>Base rate</td><td>0.66%</td></tr>
+        <tr><td>Caught in the riskiest 5%</td><td>52–61%</td></tr>
+        <tr><td>Random ranking</td><td>14%</td></tr>
+        <tr><td>LLM labels right, held out</td><td>94.1%</td></tr>
+        <tr><td>Auditor's reports read</td><td>559</td></tr>
+      </table>
     </div>
-    <aside class="term" aria-label="Key numbers">
-      <header><span>Key numbers</span><span>Out of sample</span></header>
-      <dl>
-        <div class="k"><dt class="hi">52–61%</dt><dd>of insolvencies ranked in the riskiest 5% in the year before. <b>Random: 14%</b></dd></div>
-        <div class="k"><dt>1 in 19</dt><dd>companies in the riskiest 5% in a quarter entered insolvency within a year. <b>All: about 1 in 150</b></dd></div>
-        <div class="k"><dt>94.1%</dt><dd>of 2,080 held-out labels right when a free open model read auditor's reports</dd></div>
-        <div class="k"><dt>0.74→0.84</dt><dd>matched concordance when the auditor's red flags join prices and filings</dd></div>
-        <div class="k"><dt>4 of 6</dt><dd>famous collapses gave no public warning beforehand</dd></div>
-      </dl>
-    </aside>
-  </div>
-</section>
+    <div class="docs">
+      <a class="btn" href="paper.pdf">Download the paper (PDF, 7 pages)</a>
+      <a class="btn ghost" href="https://github.com/Rehan2424/early-warning-india">Code and tests on GitHub</a>
+    </div>
+    <nav class="toc" aria-label="Contents">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#summary">Key findings</a></li>
+        <li><a href="#benchmark">Benchmark</a></li>
+        <li><a href="#reader">Auditor's reports</a></li>
+        <li><a href="#matched">Matched test</a></li>
+        <li><a href="#cases">Case studies</a></li>
+        <li><a href="#method">Data and method</a></li>
+        <li><a href="#limits">Limitations</a></li>
+      </ol>
+    </nav>
+  </aside>
 
-<section class="s" id="benchmark">
-  <div class="wrap">
-    <div class="shead"><p class="label">01 <span>The benchmark</span></p><h2>Share prices carry most of the warning</h2></div>
-    <div class="grid2">
-      <div class="prose">
-        <p class="lead">Each quarter, every live listed company is ranked by risk. A collapse counts as caught if the company was
-        among the riskiest 5% at least once in the twelve months before its admission to insolvency.</p>
-        <p>Models are scored rolling out of sample: the one for year Y trains only on quarter-ends up to December Y−2, so no
-        label from the test year leaks in. Intervals come from a bootstrap that resamples business groups together.</p>
-        <p>The price drawdown alone catches half of the 151 insolvencies in the test years. Being listed on NSE adds a little
-        (+0.007 PR-AUC, interval +0.003 to +0.014). Exchange filings and financial figures add nothing clearly measurable,
-        and no feature set was found to warn earlier than prices.</p>
-        <p>It works worst for large companies (21–32% caught), in the years after 2020, and as a probability: predicted rates
-        ran about twice the true rate, so the scores rank companies but are not probabilities.</p>
+  <div class="body">
+    <section class="first" id="summary">
+      <div class="findings">
+        <h2>Key findings</h2>
+        <ul>
+          <li><b>52–61%</b> of the 151 insolvencies in 2019–2025 were ranked among the riskiest 5% of live companies at least once
+          in the year before, against 14% for a random ranking. Share prices carry most of this; filings and financial figures add little.</li>
+          <li><b>1 in 19</b> company-quarters in the riskiest 5% was followed by an insolvency within a year, against about 1 in 150
+          overall. The ranking is useful, but most flags are false alarms.</li>
+          <li><b>94.1%</b> of 2,080 held-out labels were right when an open-weight model, Qwen3-14B on two free GPUs, read the
+          auditor's reports, and 97.1% where the text was extracted cleanly.</li>
+          <li><b>0.74 to 0.84</b>: matched concordance rises when the auditor's red flags join prices and filed signals, mostly
+          because auditors record defaults that have already happened.</li>
+          <li><b>4 of 6</b> well-known collapses gave no public warning beforehand. The two that did were flagged by the price fall
+          two to three months ahead.</li>
+        </ul>
       </div>
-      <figure class="chart">
-        <p class="cnum">Chart 1</p>
-        <h4>Prices alone catch about half the insolvencies</h4>
-        <p class="csub">Share of 151 insolvencies ranked among the riskiest 5% of live companies at least once in the year before,
+    </section>
+
+    <section id="benchmark">
+      <h2 class="sh">Benchmark: share prices carry most of the warning</h2>
+      <p>Each quarter, every live listed company is ranked by risk. A collapse counts as caught if the company was among the
+      riskiest 5% at least once in the twelve months before its admission to insolvency. Models are scored rolling out of
+      sample: the one for year Y trains only on quarter-ends up to December Y−2, so no label from the test year leaks in.
+      Intervals come from a bootstrap that resamples business groups together.</p>
+      <p>The price drawdown alone catches half of the 151 insolvencies. Being listed on NSE adds a little (+0.007 PR-AUC,
+      interval +0.003 to +0.014). Exchange filings and financial figures add nothing clearly measurable, and no feature set
+      was found to warn earlier than prices.</p>
+
+      <figure class="ex">
+        <p class="ex-t"><span>Exhibit 1:</span> Prices alone catch about half of the insolvencies</p>
+        <p class="ex-s">Share of 151 insolvencies ranked among the riskiest 5% of live companies at least once in the year before,
         test years 2019–2025, with 95% intervals</p>
         <div class="plot" id="c1"></div>
-        <figcaption><b>Source:</b> author's calculations from IBBI notices and NSE and BSE prices and filings. <b>Note:</b> orange
-        marks the best of 15 model and feature combinations; the median one catches 52%.</figcaption>
-        <details class="data"><summary>Show the numbers</summary><div id="c1t"></div></details>
+        <p class="src">Source: IBBI; NSE; BSE; author's calculations. Note: gold marks the best of 15 model and feature
+        combinations; the median combination catches 52%.</p>
+        <details class="data"><summary>Show data table</summary><div id="c1t"></div></details>
       </figure>
-    </div>
 
-    <h3 class="sub">Read the headline numbers with care</h3>
-    <p class="prose" style="margin:0 0 22px;color:var(--soft);max-width:62ch">A strict review added three checks. Each one makes a headline smaller.</p>
-    <div class="grid2 even">
-      <figure class="chart">
-        <p class="cnum">Chart 2</p>
-        <h4>Most flags are false alarms</h4>
-        <p class="csub">Company-quarters followed by an insolvency within a year</p>
-        <div class="arr" id="c2"></div>
-        <figcaption><b>Note:</b> 5.2% of company-quarters in the riskiest 5% against a base rate of 0.66%, a lift of about 8.
-        Insolvency is rare, so even a good ranking flags many companies that survive.</figcaption>
-      </figure>
-      <figure class="chart">
-        <p class="cnum">Chart 3</p>
-        <h4>The warning time is capped at 12 months</h4>
-        <p class="csub">Median months between first flag and insolvency, for caught collapses</p>
-        <div class="plot" id="c3"></div>
-        <figcaption><b>Note:</b> the warning is counted inside a 12-month window, so a random ranking already shows about 6
-        (range: 90% of 2,000 random draws). 78% of the caught collapses were already flagged at the window's first quarter-end.</figcaption>
-      </figure>
-    </div>
-    <p class="note"><b>Best of 15.</b> 61% is the best of 15 model and feature combinations scored on the same test years, so it
-    is likely a little high. The median combination catches 52%.</p>
-  </div>
-</section>
+      <p>The model works worst for large companies (21–32% caught), in the years after 2020, and as a probability: predicted
+      rates ran about twice the true rate, so the scores rank companies but are not probabilities.</p>
 
-<section class="s" id="reader">
-  <div class="wrap">
-    <div class="shead"><p class="label">02 <span>The auditor's report</span></p><h2>A free open model reads the auditor's report well, when the text is clean</h2></div>
-    <div class="grid2">
-      <div class="prose">
-        <p class="lead">The auditor's report and CARO statement were cut out of 559 annual reports: 200 companies that later had a
-        credit event and 400 matched companies that didn't.</p>
-        <p>Qwen3-14B, served with vLLM on two free Tesla T4 GPUs with guided JSON output, filled in 13 fields for each report:
-        the opinion, the CARO version and 11 red flags such as a going-concern doubt, a loan default or unpaid statutory dues.</p>
-        <p>The answer key is 200 reports labelled by a second LLM in two independent passes (98.5–100% agreement per field),
-        then spot-checked by hand: 1 error in 98 labels. The setup was tuned on 40 reports, frozen, and scored once on the
-        other 160.</p>
-        <table class="costs" style="margin-top:22px">
-          <thead><tr><th>Cost per 1,000 reports</th><th class="n">Amount</th></tr></thead>
+      <h3>Robustness: three checks that lower the headline</h3>
+      <p>A strict review added three checks, and each makes a headline number smaller. First, 61% is the best of 15 model and
+      feature combinations scored on the same test years, so it is likely a little high; the median combination catches 52%.
+      Second, most flagged companies survive (Exhibit 2). Third, the warning time is limited by the 12-month window (Exhibit 3).</p>
+      <figure class="ex">
+          <p class="ex-t"><span>Exhibit 2:</span> Most flags are false alarms</p>
+          <p class="ex-s">Company-quarters followed by an insolvency within a year</p>
+          <div class="plot" id="c2"></div>
+          <p class="src">Note: a lift of about 8 over the base rate. Insolvency is rare, so even a good ranking flags many
+          companies that survive.</p>
+        </figure>
+        <figure class="ex">
+          <p class="ex-t"><span>Exhibit 3:</span> The warning time is capped at 12 months</p>
+          <p class="ex-s">Median months from first flag to insolvency, caught collapses</p>
+          <div class="plot" id="c3"></div>
+          <p class="src">Note: a random ranking already shows about 6 months (range: 90% of 2,000 random draws). 78% of caught
+          collapses were already flagged at the window's first quarter-end.</p>
+        </figure>
+    </section>
+
+    <section id="reader">
+      <h2 class="sh">Auditor's reports: an open model reads them accurately when the text is clean</h2>
+      <p>The auditor's report and CARO statement were extracted from 559 annual reports: 200 companies that later had a credit
+      event and 400 matched companies that did not. Qwen3-14B, served with vLLM on two free Tesla T4 GPUs with guided JSON
+      output, filled in 13 fields for each report: the opinion, the CARO version and 11 red flags, such as a going-concern
+      doubt, a loan default or unpaid statutory dues.</p>
+      <p>The answer key is 200 reports labelled by a second LLM in two independent passes (98.5–100% agreement per field),
+      then spot-checked by hand: 1 error in 98 labels. The setup was tuned on 40 reports, frozen, and scored once on the
+      other 160.</p>
+
+      <figure class="ex">
+        <p class="ex-t"><span>Exhibit 4:</span> 94% of labels right on reports the model had not seen</p>
+        <p class="ex-s">Share of labels right on the 160 held-out reports (2,080 labels)</p>
+        <div class="plot" id="c4"></div>
+        <p class="src">Note: the rules step fills in what follows from the year and the law alone, such as which CARO Order
+        applies. The 8 broken texts were extracted badly; there the model answered "no" where it should have said "not found".</p>
+        <details class="data"><summary>Show data table</summary><div id="c4t"></div></details>
+      </figure>
+
+      <figure class="ex">
+        <p class="ex-t"><span>Exhibit 5:</span> Cost of reading 1,000 reports</p>
+        <p class="ex-s">The actual run, and a what-if at paid API list prices for the same number of tokens</p>
+        <table>
+          <thead><tr><th>Item</th><th class="n">Amount</th></tr></thead>
           <tbody>
-            <tr><td>Actual run on two free T4 GPUs</td><td class="n">9.4 h · Rs 0</td></tr>
-            <tr><td>Tokens, including the model's thinking</td><td class="n">7.65M in · 1.32M out</td></tr>
-            <tr class="sep"><td colspan="2">What-if: the same tokens on a paid API</td></tr>
+            <tr><td>GPU time on two free T4 GPUs</td><td class="n">9.4 hours</td></tr>
+            <tr><td>Cost of the actual run</td><td class="n">Rs 0</td></tr>
+            <tr><td>Tokens, including the model's thinking</td><td class="n">7.65M in, 1.32M out</td></tr>
+            <tr class="sub"><td colspan="2">What-if: the same tokens on a paid API</td></tr>
             <tr><td>Small model</td><td class="n">$1.43</td></tr>
             <tr><td>Mid-size model</td><td class="n">$28.52</td></tr>
             <tr><td>Largest model</td><td class="n">$57.04</td></tr>
           </tbody>
         </table>
-        <p style="font-size:12.5px;color:var(--faint);margin-top:8px">One provider's list prices, December 2026. None of these models was run on this task.</p>
-      </div>
-      <figure class="chart">
-        <p class="cnum">Chart 4</p>
-        <h4>94% right on reports it had never seen</h4>
-        <p class="csub">Share of labels right on the 160 held-out reports (2,080 labels)</p>
-        <div class="plot" id="c4"></div>
-        <figcaption><b>Note:</b> the rules step fills in what follows from the year and the law alone, such as which CARO Order
-        applies. The 8 broken texts were cut out badly; there the model answered "no" where it should have said "not found".</figcaption>
-        <details class="data"><summary>Show the numbers</summary><div id="c4t"></div></details>
+        <p class="src">Note: one provider's list prices, December 2026. None of these paid models was run on this task.</p>
       </figure>
-    </div>
-  </div>
-</section>
+    </section>
 
-<section class="s" id="matched">
-  <div class="wrap">
-    <div class="shead"><p class="label">03 <span>The matched test</span></p><h2>The auditor's red flags add to prices, mostly by writing down trouble that has already happened</h2></div>
-    <div class="grid2">
-      <div class="prose">
-        <p class="lead">Each matched set is a company whose first credit event came 6 to 30 months after its report's year end,
-        and up to two controls from the same year and industry, nearest in turnover.</p>
-        <p>Matched concordance is how often the company heading for trouble scores above its own control; 0.5 is a coin toss.
-        Added to the price drawdown and filed signals, the red-flag count gains +0.098 (interval +0.045 to +0.153), and it beats
-        keywords on the same text by +0.050.</p>
-        <p>The strongest flag, a loan default, has already happened when the auditor reports it. Without it the red-flag count's
-        concordance falls from 0.80 to 0.77. Controls had no credit event for three years, which makes them easier to tell apart
-        than in a real screen.</p>
-      </div>
-      <figure class="chart">
-        <p class="cnum">Chart 5</p>
-        <h4>Red flags lift prices and filings from 0.74 to 0.84</h4>
-        <p class="csub">How often the case scores above its matched control, 154 sets with prices, with 95% intervals</p>
+    <section id="matched">
+      <h2 class="sh">Matched test: red flags add to prices, mostly by recording trouble that has already happened</h2>
+      <p>Each matched set is a company whose first credit event came 6 to 30 months after its report's year end, and up to two
+      controls from the same year and industry, nearest in turnover. Matched concordance is how often the company heading for
+      trouble scores above its own control; 0.5 is a coin toss.</p>
+      <p>Added to the price drawdown and filed signals, the red-flag count gains +0.098 (interval +0.045 to +0.153), and it
+      beats keywords on the same text by +0.050 (+0.012 to +0.087).</p>
+
+      <figure class="ex">
+        <p class="ex-t"><span>Exhibit 6:</span> Red flags lift prices and filings from 0.74 to 0.84</p>
+        <p class="ex-s">How often the case scores above its matched control, 154 sets with prices, with 95% intervals</p>
         <div class="plot" id="c5"></div>
-        <figcaption><b>Source:</b> author's calculations. <b>Note:</b> the last two rows are fitted by conditional logit and scored
-        leaving one set out; the others use one signal with no fitting.</figcaption>
-        <details class="data"><summary>Show the numbers</summary><div id="c5t"></div></details>
+        <p class="src">Source: author's calculations. Note: the last two rows are fitted by conditional logit and scored leaving
+        one set out; the others use one signal with no fitting.</p>
+        <details class="data"><summary>Show data table</summary><div id="c5t"></div></details>
       </figure>
-    </div>
-    <figure class="chart" style="margin-top:10px">
-      <p class="cnum">Chart 6</p>
-      <h4>Loan defaults, modified opinions and unpaid dues are the strongest flags</h4>
-      <p class="csub">Odds ratio of each red flag, case against matched control, 167 sets, log scale, with 95% intervals</p>
-      <div class="plot" id="c6"></div>
-      <figcaption><b>Note:</b> grey marks an interval that includes 1, no clear difference. Four flags (wilful defaulter, short-term funds
-      used for long-term needs, auditor resigned, doubt about meeting liabilities) were too rare to estimate. Each extra red flag multiplies the odds by 2.1 (1.8–2.6).</figcaption>
-      <details class="data"><summary>Show the numbers</summary><div id="c6t"></div></details>
-    </figure>
-  </div>
-</section>
 
-<section class="s" id="cases">
-  <div class="wrap">
-    <div class="shead"><p class="label">04 <span>Six collapses</span></p><h2>Four of six famous collapses gave no public warning</h2></div>
-    <p class="prose" style="margin:-8px 0 20px;max-width:70ch;color:var(--soft)">Chosen because they are famous, not at random, so they
-    say nothing about how often signals work. Each is checked over the three years before its first credit event.</p>
-    <table class="stack" id="six">
-      <thead><tr><th>Company</th><th>First credit event</th><th>Price fall among the 5% worst</th><th>Last auditor's report before it</th></tr></thead>
-      <tbody></tbody>
-    </table>
-    <p class="note">Where distress built up in the open, the price fall showed it a few months ahead. Sudden revelations, such as a
-    founder's death or a hidden default, were not seen coming. IL&amp;FS itself was never listed, so its listed road company stands in.</p>
-  </div>
-</section>
+      <p>The strongest flag, a loan default, has already happened when the auditor reports it. Without it the red-flag count's
+      concordance falls from 0.80 to 0.77. Controls had no credit event for three years, which makes them easier to tell
+      apart than in a real screen.</p>
 
-<section class="s" id="method">
-  <div class="wrap">
-    <div class="shead"><p class="label">05 <span>Method</span></p><h2>Built so that nothing from the future leaks in</h2></div>
-    <div class="steps">
-      <div><b>01</b><h4>Dated sources</h4><p>Daily prices for 6,490 companies, 1.62 million exchange filings, 2,473 insolvency notices and 631 SEBI orders, each dated by when it became public.</p></div>
-      <div><b>02</b><h4>Checked events</h4><p>Notices linked to listed companies by their company ID, 164 links decided by hand. Admissions withdrawn, set aside or stayed within a year don't count.</p></div>
-      <div><b>03</b><h4>Live companies only</h4><p>A company-quarter counts only if the shares traded on half the market days, with a median turnover of at least Rs 1 lakh a day.</p></div>
-      <div><b>04</b><h4>Honest scoring</h4><p>Rolling out of sample, intervals by business-group bootstrap, the held-out set scored once, and automated tests that fail if a feature uses later data.</p></div>
-    </div>
-    <div class="grid2 even">
-      <figure class="chart">
-        <p class="cnum">Chart 7</p>
-        <h4>The collapses studied</h4>
-        <p class="csub">Listed companies admitted into insolvency, by year of the first notice</p>
-        <div class="legend"><span><i style="background:var(--data)"></i>Shares traded in the 12 months before</span><span><i style="background:var(--tint)"></i>Not traded</span></div>
+      <figure class="ex">
+        <p class="ex-t"><span>Exhibit 7:</span> Loan defaults, modified opinions and unpaid dues are the strongest flags</p>
+        <p class="ex-s">Odds ratio of each red flag, case against matched control, 167 sets, log scale, with 95% intervals</p>
+        <div class="plot" id="c6"></div>
+        <p class="src">Note: grey marks an interval that includes 1. Four flags (wilful defaulter, short-term funds used for
+        long-term needs, auditor resigned, doubt about meeting liabilities) were too rare to estimate. Each extra red flag
+        multiplies the odds by 2.1 (1.8–2.6).</p>
+        <details class="data"><summary>Show data table</summary><div id="c6t"></div></details>
+      </figure>
+    </section>
+
+    <section id="cases">
+      <h2 class="sh">Case studies: four of six well-known collapses gave no public warning</h2>
+      <p>These were chosen because they are well known, not at random, so they say nothing about how often signals work. Each
+      is checked over the three years before its first credit event.</p>
+      <figure class="ex">
+        <p class="ex-t"><span>Exhibit 8:</span> What the public record showed before six collapses</p>
+        <table class="stack" id="six">
+          <thead><tr><th>Company</th><th>First credit event</th><th>Price fall among the 5% worst</th><th>Last auditor's report before it</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="src">Note: IL&amp;FS itself was never listed, so its listed road company stands in. Where distress built up in
+        the open, the price fall showed it a few months ahead; sudden revelations, such as a founder's death or a hidden
+        default, were not seen coming.</p>
+      </figure>
+    </section>
+
+    <section id="method">
+      <h2 class="sh">Data and method</h2>
+      <figure class="ex">
+        <p class="ex-t"><span>Exhibit 9:</span> Sources, each record dated by when it became public</p>
+        <table>
+          <thead><tr><th>Source</th><th class="n">Records</th></tr></thead>
+          <tbody>
+            <tr><td>Companies with daily share prices, NSE and BSE</td><td class="n">6,490</td></tr>
+            <tr><td>Company-days of prices</td><td class="n">9.38M</td></tr>
+            <tr><td>Exchange filings</td><td class="n">1.62M</td></tr>
+            <tr><td>IBBI insolvency announcements</td><td class="n">2,473</td></tr>
+            <tr><td>SEBI orders</td><td class="n">631</td></tr>
+            <tr><td>Annual reports with the auditor's report</td><td class="n">559</td></tr>
+          </tbody>
+        </table>
+        <p class="src">Note: the data is not published; the exchanges' terms of use do not allow it to be redistributed.</p>
+      </figure>
+      <p><b>Events.</b> Insolvency notices are linked to listed companies by their company ID, with 164 links decided by hand.
+      Admissions withdrawn, set aside or stayed within a year do not count.</p>
+      <p><b>Live companies only.</b> A company-quarter counts only if its shares traded on half the market days, with a median
+      turnover of at least Rs 1 lakh a day.</p>
+      <p><b>Scoring.</b> Rolling out of sample, intervals by business-group bootstrap, the held-out set scored once, and
+      automated tests that fail if a feature uses later data.</p>
+
+      <figure class="ex">
+        <p class="ex-t"><span>Exhibit 10:</span> Listed companies admitted into insolvency, by year</p>
+        <p class="ex-s">By year of the first notice</p>
+        <div class="key"><span><i style="background:var(--data)"></i>Shares traded in the 12 months before</span><span><i style="background:var(--tint)"></i>Not traded</span></div>
         <div class="plot" id="c7"></div>
-        <figcaption><b>Source:</b> IBBI public announcements, matched to listed companies by company ID. <b>Note:</b> 2026 is a part
-        year. 632 companies in all, 391 of them traded in the year before.</figcaption>
-        <details class="data"><summary>Show the numbers</summary><div id="c7t"></div></details>
+        <p class="src">Source: IBBI public announcements, matched to listed companies by company ID. Note: 2026 is a part year.
+        632 companies in all, 391 of them traded in the year before.</p>
+        <details class="data"><summary>Show data table</summary><div id="c7t"></div></details>
       </figure>
-      <div>
-        <h3 class="sub" style="margin-top:0">What didn't work, and what isn't claimed</h3>
-        <ul class="plain">
-          <li>Filings and financial figures beyond prices; Altman Z'', Beneish M and a filed going-concern flag as rankings.</li>
-          <li>Large companies, the years after 2020, calibrated probabilities, the fraud flag.</li>
-          <li>Warning ahead of sudden collapses.</li>
-          <li>The answer key has one labeller and was checked by hand on 10 reports, so its error rate is known only roughly (up to about 6%).</li>
-          <li>The matched test shows that the information exists, not that red flags work as a screen at the real base rate of about 1 in 100 a year.</li>
-        </ul>
-        <h3 class="sub">Prior work</h3>
-        <ul class="plain">
-          <li>Shumway (2001): the discrete-time hazard model used here.</li>
-          <li>Gupta (2014): audit quality and the audit report as predictors of D-rated defaults in India.</li>
-          <li>Gupta (2023): management-discussion text in bankruptcy prediction.</li>
-          <li>Bagai (2022): an early-warning framework for Indian corporate defaults.</li>
-          <li>Aggarwal, Singh and Thomas (2023): distance to default leads Indian rating downgrades.</li>
-          <li>Dutta and Hait (2024, RBI): gradient boosting on listed firms' financial ratios.</li>
-          <li>Matin et al. (2019): annual-report text improves distress prediction.</li>
-        </ul>
+
+      <div class="two" id="limits">
+        <div>
+          <h3>Limitations</h3>
+          <ul class="list">
+            <li>Filings and financial figures beyond prices did not help; nor did Altman Z'', Beneish M or a filed going-concern flag as rankings.</li>
+            <li>Weak for large companies, the years after 2020, calibrated probabilities and the fraud flag.</li>
+            <li>No warning ahead of sudden collapses.</li>
+            <li>The answer key has one labeller and was checked by hand on 10 reports, so its error rate is known only roughly (up to about 6%).</li>
+            <li>The matched test shows that the information exists, not that red flags work as a screen at the real base rate of about 1 in 100 a year.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Related research</h3>
+          <ul class="list">
+            <li>Shumway (2001): the discrete-time hazard model used here.</li>
+            <li>Gupta (2014): audit quality and the audit report as predictors of D-rated defaults in India.</li>
+            <li>Gupta (2023): management-discussion text in bankruptcy prediction.</li>
+            <li>Bagai (2022): an early-warning framework for Indian corporate defaults.</li>
+            <li>Aggarwal, Singh and Thomas (2023): distance to default leads Indian rating downgrades.</li>
+            <li>Dutta and Hait (2024, RBI): gradient boosting on listed firms' financial ratios.</li>
+            <li>Matin et al. (2019): annual-report text improves distress prediction.</li>
+          </ul>
+        </div>
       </div>
-    </div>
+    </section>
   </div>
-</section>
 </main>
 
 <footer>
   <div class="wrap">
     <div>
-      <p><b>About.</b> A research project by Rehan Chouhan (Economics, IIT Roorkee), December 2026. The
-      <a href="paper.pdf">7-page working paper</a> has the full method, intervals and both set-ups.</p>
-      <p><b>Data and code.</b> The analysis code and its tests are <a href="https://github.com/Rehan2424/early-warning-india">on GitHub</a>.
-      The data is not published: the stock exchanges' terms of use don't allow it to be redistributed, so this page shows only
-      methods and aggregate results. No company that is still trading is scored or named as risky here, and nothing on this
-      page is advice about any security.</p>
+      <h2>About this paper</h2>
+      <p>A research project by Rehan Chouhan (Economics, IIT Roorkee), December 2026. The
+      <a href="paper.pdf">7-page working paper</a> has the full method, intervals and both set-ups. The analysis code and its
+      tests are <a href="https://github.com/Rehan2424/early-warning-india">on GitHub</a>.</p>
     </div>
-    <div class="links">
-      <a href="paper.pdf">Paper (PDF, 7 pages)</a>
-      <a href="https://github.com/Rehan2424/early-warning-india">github.com/Rehan2424/early-warning-india</a>
-      <span>Code: MIT licence · Paper and figures © 2026 Rehan Chouhan</span>
+    <div>
+      <h2>Disclosures</h2>
+      <p>For research only; not investment advice. No company that is still trading is scored or named as risky on this page.
+      Exchange data is not redistributed.</p>
     </div>
+    <p class="fine">Code: MIT licence. Paper and figures © 2026 Rehan Chouhan.</p>
   </div>
 </footer>
 
@@ -447,9 +449,9 @@ footer .links{display:flex;flex-direction:column;gap:8px;font-family:var(--mono)
     new ResizeObserver(() => { if (el.clientWidth !== w) { w = el.clientWidth; draw(w); } }).observe(el);
   };
 
-  // a row of the small table under each chart
+  // the table behind a chart
   const table = (id, head, rows) => {
-    document.getElementById(id).innerHTML = `<table style="margin-top:8px"><thead><tr>${head.map((h, i) => `<th${i ? ' class="n"' : ""}>${h}</th>`).join("")}</tr></thead><tbody>${
+    document.getElementById(id).innerHTML = `<table class="tab" style="margin-top:8px"><thead><tr>${head.map((h, i) => `<th${i ? ' class="n"' : ""}>${h}</th>`).join("")}</tr></thead><tbody>${
       rows.map(r => `<tr>${r.map((c, i) => `<td${i ? ' class="n"' : ""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
   };
 
@@ -457,7 +459,7 @@ footer .links{display:flex;flex-direction:column;gap:8px;font-family:var(--mono)
   function dots(id, rows, o) {
     const el = document.getElementById(id);
     live(el, W => {
-      const narrow = W < 440, labelW = narrow ? 0 : Math.min(225, W * .38), valW = 50;
+      const narrow = W < 440, labelW = narrow ? 0 : Math.min(230, W * .38), valW = 50;
       const rowH = narrow ? 44 : 30, top = 24, bot = 24, H = top + rows.length * rowH + bot;
       const x0 = labelW + (narrow ? 4 : 14), x1 = W - valW;
       const f = o.log ? v => Math.log(v) : v => v;
@@ -480,13 +482,14 @@ footer .links{display:flex;flex-direction:column;gap:8px;font-family:var(--mono)
   function bars(id, rows, o) {
     const el = document.getElementById(id);
     live(el, W => {
-      const narrow = W < 440, labelW = narrow ? 0 : Math.min(225, W * .38), valW = 54;
+      const narrow = W < 440, labelW = narrow ? 0 : Math.min(230, W * .38), valW = 54;
       const rowH = narrow ? 44 : 32, th = 12, top = 6, bot = 24, H = top + rows.length * rowH + bot;
       const x0 = labelW + (narrow ? 0 : 14), x1 = W - valW, x = v => x0 + v / o.max * (x1 - x0);
       let hit = "", marks = "", grid = "";
       for (const t of o.ticks) grid += `<line class="grid" x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${H - bot + 4}"/><text class="tick" x="${x(t)}" y="${H - 4}" text-anchor="middle">${o.tick(t)}</text>`;
+      if (!narrow) grid += `<line class="base" x1="${x0}" x2="${x0}" y1="${top}" y2="${H - bot + 4}"/>`;
       rows.forEach((r, i) => {
-        const y0 = top + i * rowH, yb = narrow ? y0 + rowH - th - 4 : y0 + (rowH - th) / 2, xe = x(r.v), rr = Math.min(4, xe - x0);
+        const y0 = top + i * rowH, yb = narrow ? y0 + rowH - th - 4 : y0 + (rowH - th) / 2, xe = x(r.v), rr = Math.min(3, xe - x0);
         hit += `<rect class="hit" x="0" y="${y0}" width="${W}" height="${rowH}" tabindex="0" aria-label="${esc(r.tip.replace(/\n/g, ", "))}" data-tip="${esc(r.tip)}"/>`;
         marks += narrow ? `<text class="lab" x="0" y="${yb - 6}">${r.label}</text>` : `<text class="lab" x="${labelW}" y="${yb + th - 1.5}" text-anchor="end">${r.label}</text>`;
         marks += `<path class="bar ${r.c || ""}" d="M${x0},${yb}H${xe - rr}Q${xe},${yb} ${xe},${yb + rr}V${yb + th - rr}Q${xe},${yb + th} ${xe - rr},${yb + th}H${x0}Z"/>`;
@@ -496,7 +499,7 @@ footer .links{display:flex;flex-direction:column;gap:8px;font-family:var(--mono)
     });
   }
 
-  // Chart 1: share caught, set-up A
+  // Exhibit 1: share caught, set-up A
   const c1 = [
     ["Deepest drawdown alone", 50, 42, 58, 0.040],
     ["Logistic, prices", 48, 41, 58, 0.050],
@@ -508,33 +511,32 @@ footer .links{display:flex;flex-direction:column;gap:8px;font-family:var(--mono)
   ];
   dots("c1", c1.map(([label, v, lo, hi, pr], i) => ({label, v, lo, hi, c: i === c1.length - 1 ? "hi" : "",
     tip: `${label}\n${v}% caught (95% interval ${lo}–${hi}%)\nPR-AUC ${pr.toFixed(3)}`})),
-    {min: 0, max: 80, ticks: [0, 20, 40, 60, 80], tick: pct, val: pct, ref: {v: 14, label: "Random 14%"},
+    {min: 0, max: 80, ticks: [0, 20, 40, 60, 80], tick: pct, val: pct, ref: {v: 14, label: "Random ranking, 14%"},
      aria: "Share of insolvencies caught by each model, from 48% to 61%, against 14% for a random ranking"});
   table("c1t", ["Model and features", "Caught", "95% interval", "PR-AUC"], c1.map(([l, v, lo, hi, pr]) => [l, `${v}%`, `${lo}–${hi}%`, pr.toFixed(3)]));
 
-  // Chart 2: 1 flagged company-quarter in 19 collapses, against about 1 in 150 overall
-  const arr = [["Riskiest 5% of company-quarters", 19, "1 in 19 · 5.2%", "Riskiest 5%\n5.2% were followed by an insolvency within a year\nabout 1 in 19"],
-               ["All live company-quarters", 150, "1 in 150 · 0.66%", "Base rate\n0.66% were followed by an insolvency within a year\nabout 1 in 150"]];
-  document.getElementById("c2").innerHTML = arr.map(([l, n, v, tip]) =>
-    `<div class="arow" tabindex="0" data-tip="${esc(tip)}" aria-label="${esc(tip.replace(/\n/g, ", "))}"><span class="alab">${l}</span><span class="aval">${v}</span>` +
-    `<span class="cells">${Array.from({length: n}, (_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</span></div>`).join("");
+  // Exhibit 2: share of company-quarters followed by an insolvency within a year
+  bars("c2", [
+    {label: "Riskiest 5%", v: 5.2, tip: "Riskiest 5% of company-quarters\n5.2% followed by an insolvency within a year\nabout 1 in 19"},
+    {label: "All live companies", v: 0.66, c: "lo", tip: "All live company-quarters\n0.66% followed by an insolvency within a year\nabout 1 in 150"},
+  ], {max: 6, ticks: [0, 2, 4, 6], tick: v => `${v}%`, val: v => `${v}%`, aria: "5.2% of the riskiest 5% against 0.66% of all live company-quarters"});
 
-  // Chart 3: warning months
+  // Exhibit 3: warning months
   dots("c3", [
     {label: "Random ranking", v: 6.0, lo: 4.1, hi: 8.0, c: "lo", tip: "Random ranking\nmedian 6.0 months\n90% of 2,000 random draws: 4.1–8.0"},
-    {label: "Model", v: 9.3, c: "hi", tip: "Logistic model, all features\nmedian 9.3 months for the 52% it caught"},
+    {label: "Model", v: 9.3, tip: "Logistic model, all features\nmedian 9.3 months for the 52% it caught"},
     {label: "Most possible", v: 12, c: "lo", tip: "The ceiling\nthe warning is counted inside a 12-month window"},
   ], {min: 0, max: 12, ticks: [0, 3, 6, 9, 12], tick: v => `${v}`, val: v => v.toFixed(1),
       aria: "Median warning: 6.0 months for a random ranking, 9.3 for the model, 12 at most"});
 
-  // Chart 4: LLM accuracy
+  // Exhibit 4: LLM accuracy
   const c4 = [["All 160, with rules step", 94.1, "hi", "2,080 labels"], ["Model alone, no rules", 86.5, "", "2,080 labels"],
-              ["152 reports, clean text", 97.1, "", "the text was cut out cleanly"], ["8 reports, broken text", 37.5, "lo", "the text was cut out badly"]];
+              ["152 reports, clean text", 97.1, "", "the text was extracted cleanly"], ["8 reports, broken text", 37.5, "lo", "the text was extracted badly"]];
   bars("c4", c4.map(([label, v, c, what]) => ({label, v, c, tip: `${label}\n${v}% of labels right\n${what}`})),
     {max: 100, ticks: [0, 25, 50, 75, 100], tick: pct, val: v => `${v}%`, aria: "Accuracy on held-out reports: 94.1% with the rules step, 86.5% without, 97.1% on clean text, 37.5% on broken text"});
   table("c4t", ["Reports", "Labels right"], c4.map(([l, v]) => [l, `${v}%`]));
 
-  // Chart 5: matched concordance, 154 sets with prices
+  // Exhibit 6: matched concordance, 154 sets with prices
   const c5 = [["Filed signals alone", .552, .517, .588, "lo"], ["12-month drawdown", .727, .663, .790, ""], ["Keywords on the text", .738, .678, .793, ""],
               ["Prices + filed signals", .741, .676, .802, ""], ["Red flags (model)", .790, .740, .837, ""], ["Prices + filed + red flags", .839, .786, .889, "hi"]];
   dots("c5", c5.map(([label, v, lo, hi, c]) => ({label, v, lo, hi, c, tip: `${label}\nconcordance ${v.toFixed(3)}\n95% interval ${lo.toFixed(3)}–${hi.toFixed(3)}`})),
@@ -542,7 +544,7 @@ footer .links{display:flex;flex-direction:column;gap:8px;font-family:var(--mono)
      aria: "Matched concordance from 0.55 for filed signals to 0.84 for prices, filed signals and red flags together"});
   table("c5t", ["Signal", "Concordance", "95% interval"], c5.map(([l, v, lo, hi]) => [l, v.toFixed(3), `${lo.toFixed(3)}–${hi.toFixed(3)}`]));
 
-  // Chart 6: odds ratio per red flag, log scale
+  // Exhibit 7: odds ratio per red flag, log scale
   const c6 = [["Default on loans", 11.3, 6.0, 21.4, "43%", "7%"], ["Modified opinion", 7.5, 4.0, 14.2, "35%", "8%"],
               ["Unpaid statutory dues", 6.6, 3.7, 11.6, "38%", "9%"], ["Going-concern doubt", 6.0, 3.2, 11.5, "25%", "5%"],
               ["Cash losses", 5.3, 1.4, 19.3, "6%", "1%"], ["Emphasis of matter", 3.7, 2.4, 5.5, "56%", "25%"],
@@ -553,36 +555,36 @@ footer .links{display:flex;flex-direction:column;gap:8px;font-family:var(--mono)
      aria: "Odds ratios of the red flags, from 11.3 for a loan default down to 1.1 for fraud"});
   table("c6t", ["Red flag", "Cases", "Controls", "Odds ratio", "95% interval"], c6.map(([l, v, lo, hi, a, b]) => [l, a, b, v.toFixed(1), `${lo.toFixed(1)}–${hi.toFixed(1)}`]));
 
-  // Chart 7: insolvencies by year, traded in the year before at the bottom of each column
+  // Exhibit 10: insolvencies by year, traded in the year before at the bottom of each column
   const c7 = [[2017, 84, 58], [2018, 95, 58], [2019, 110, 59], [2020, 64, 41], [2021, 53, 34], [2022, 67, 41], [2023, 44, 23], [2024, 48, 31], [2025, 26, 17], [2026, 41, 29]];
   const el7 = document.getElementById("c7");
   live(el7, W => {
-    const left = 30, top = 18, bot = 24, H = 230, x0 = left, x1 = W, y0 = H - bot, y = v => y0 - v / 120 * (y0 - top);
-    const step = (x1 - x0) / c7.length, bw = Math.min(34, step * .62);
+    const left = 30, top = 18, bot = 24, H = 240, x0 = left, x1 = W, y0 = H - bot, y = v => y0 - v / 120 * (y0 - top);
+    const step = (x1 - x0) / c7.length, bw = Math.min(36, step * .62);
     let grid = "", hit = "", marks = "";
-    for (const t of [0, 40, 80, 120]) grid += `<line class="grid" x1="${x0}" x2="${x1}" y1="${y(t)}" y2="${y(t)}"/><text class="tick" x="${x0 - 6}" y="${y(t) + 4}" text-anchor="end">${t}</text>`;
+    for (const t of [0, 40, 80, 120]) grid += `<line class="${t ? "grid" : "base"}" x1="${x0}" x2="${x1}" y1="${y(t)}" y2="${y(t)}"/><text class="tick" x="${x0 - 6}" y="${y(t) + 4}" text-anchor="end">${t}</text>`;
     c7.forEach(([yr, all, tr], i) => {
       const cx = x0 + step * (i + .5), xl = cx - bw / 2, yt = y(tr), ya = y(all), r = 3;
       hit += `<rect class="hit" x="${x0 + step * i}" y="${top}" width="${step}" height="${y0 - top}" tabindex="0" data-tip="${esc(`${yr}${yr === 2026 ? " (part year)" : ""}\n${all} listed companies admitted\n${tr} had shares traded in the 12 months before`)}" aria-label="${yr}: ${all} admitted, ${tr} traded"/>`;
-      marks += `<rect class="t" x="${xl}" y="${yt}" width="${bw}" height="${y0 - yt}" style="fill:var(--data)"/>`;
+      marks += `<rect x="${xl}" y="${yt}" width="${bw}" height="${y0 - yt}" style="fill:var(--data)"/>`;
       marks += `<path class="bar tint" d="M${xl},${yt - 2}V${ya + r}Q${xl},${ya} ${xl + r},${ya}H${xl + bw - r}Q${xl + bw},${ya} ${xl + bw},${ya + r}V${yt - 2}Z"/>`;
-      marks += `<text class="val" x="${cx}" y="${ya - 5}" text-anchor="middle" style="font-size:11px">${all}</text>`;
+      marks += `<text class="val" x="${cx}" y="${ya - 5}" text-anchor="middle" style="font-size:12.5px">${all}</text>`;
       marks += `<text class="tick" x="${cx}" y="${H - 6}" text-anchor="middle">${W < 480 ? "’" + String(yr).slice(2) : yr}</text>`;
     });
     el7.innerHTML = `<svg width="${W}" height="${H}" role="img" aria-label="Listed companies admitted into insolvency each year, from 110 in 2019 down to 26 in 2025"><g>${grid}</g>${hit}<g class="marks">${marks}</g></svg>`;
   });
   table("c7t", ["Year", "Admitted", "Traded in the year before"], c7.map(([yr, a, t]) => [yr === 2026 ? "2026 (part)" : yr, a, t]));
 
-  // the six collapses
-  const yes = t => `<span class="sig yes"><i></i>${t}</span>`, no = t => `<span class="sig"><i></i>${t}</span>`;
+  // Exhibit 8: the six collapses
   const heads = ["Company", "First credit event", "Price fall among the 5% worst", "Last auditor's report before it"];
+  const yes = t => `<span class="yes">Yes</span>, ${t}`;
   document.querySelector("#six tbody").innerHTML = [
-    ["DHFL", "D rating, Jun 2019", yes("Yes, 2 months before"), "FY2018: clean"],
-    ["Jet Airways", "D rating, Jan 2019", yes("Yes, 3 months before"), "Not in the text sample"],
-    ["IL&amp;FS Transportation Networks", "Default, Jun 2018", no("No"), "FY2017: one emphasis of matter, not a warning"],
-    ["Videocon Industries", "Loans declared non-performing, May 2017", no("No: the price fell in the same weeks"), "Not in the text sample"],
-    ["Coffee Day Enterprises", "D rating, Sep 2019", no("No: a sudden fall after the founder's death"), "FY2018: one emphasis of matter, on a merger"],
-    ["Gensol Engineering", "D ratings, Mar 2025", no("No: never in the model's riskiest 5%"), "Couldn't be cut out of the PDF"],
+    ["DHFL", "D rating, Jun 2019", yes("2 months before"), "FY2018: clean"],
+    ["Jet Airways", "D rating, Jan 2019", yes("3 months before"), "Not in the text sample"],
+    ["IL&amp;FS Transportation Networks", "Default, Jun 2018", "No", "FY2017: one emphasis of matter, not a warning"],
+    ["Videocon Industries", "Loans declared non-performing, May 2017", "No: the price fell in the same weeks", "Not in the text sample"],
+    ["Coffee Day Enterprises", "D rating, Sep 2019", "No: a sudden fall after the founder's death", "FY2018: one emphasis of matter, on a merger"],
+    ["Gensol Engineering", "D ratings, Mar 2025", "No: never in the model's riskiest 5%", "Could not be extracted from the PDF"],
   ].map(r => `<tr>${r.map((c, i) => `<td data-l="${heads[i]}"${i ? "" : ' class="co"'}>${c}</td>`).join("")}</tr>`).join("");
 
   // one tooltip for every chart: follows the pointer, or sits under a focused row
@@ -605,14 +607,16 @@ footer .links{display:flex;flex-direction:column;gap:8px;font-family:var(--mono)
   document.addEventListener("focusout", hide);
   addEventListener("scroll", hide, {passive: true});
 
-  // light / dark switch; follows the system until someone picks
-  const btn = document.getElementById("theme"), root = document.documentElement;
-  const isDark = () => (root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
-  const label = () => { btn.textContent = isDark() ? "Light" : "Dark"; };
-  const saved = localStorage.getItem("ew-theme");
-  if (saved) root.dataset.theme = saved;
-  label();
-  btn.addEventListener("click", () => { root.dataset.theme = isDark() ? "light" : "dark"; localStorage.setItem("ew-theme", root.dataset.theme); label(); });
+  // contents: mark the section being read
+  const links = [...document.querySelectorAll(".toc a")];
+  const secs = links.map(a => document.querySelector(a.getAttribute("href")));
+  const mark = () => {
+    let cur = 0;
+    secs.forEach((s, i) => { if (s.getBoundingClientRect().top < 140) cur = i; });
+    links.forEach((a, i) => a.classList.toggle("on", i === cur));
+  };
+  addEventListener("scroll", mark, {passive: true});
+  mark();
 }
 </script>
 </body>
