@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "indiaew"
+version = "0.1.0"
+description = "Point-in-time early-warning benchmark for Indian corporate collapses"
+requires-python = ">=3.11"
+dependencies = ["pandas", "numpy", "rapidfuzz", "scikit-learn", "lightgbm", "statsmodels", "pypdf", "matplotlib"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+
+[tool.ruff]
+line-length = 160  # long regular expressions are common here
+target-version = "py311"
+extend-exclude = ["data"]
+builtins = ["display"]  # Jupyter's, used in the notebook sources
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+# zip() over columns of the same frame, and small named lambdas, are fine here
+ignore = ["B905", "E731"]
+
+[tool.ruff.lint.per-file-ignores]
+# Notebook sources must stay identical to the executed notebooks in notebooks/, and rebuilding the
+# early ones means downloading again, so they are checked for real errors only, not style: imports
+# where a library is first needed, long lines, a bare expression ending a cell (that's how a
+# notebook shows a table), lambdas passed to .map() and run at once
+"notebooks/src/*.py" = ["E402", "E501", "E702", "B007", "B018", "B023", "F401", "F541", "I001"]
